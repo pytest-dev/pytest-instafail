@@ -28,7 +28,7 @@ def pytest_configure(config):
         return  # xdist worker, we are already active on the master
     if config.option.instafail and config.pluginmanager.hasplugin('terminalreporter'):
         # Get the standard terminal reporter plugin...
-        standard_reporter = config.pluginmanager.getplugin('terminalreporter')
+        standard_reporter = config.pluginmanager.get_plugin('terminalreporter')
         instafail_reporter = InstafailingTerminalReporter(standard_reporter)
 
         # ...and replace it with our own instafailing reporter.
